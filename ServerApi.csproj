@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <Folder Include="Certificates\" />
+    <Folder Include="Migrations\" />
   </ItemGroup>
 
 </Project>

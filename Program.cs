@@ -86,6 +86,12 @@ builder.Services.AddDbContext<ContextFile>(opt =>
 builder.Logging.AddConfiguration(builder.Configuration.GetSection("Logging"));
 builder.Logging.AddConsole();
 
+
+//builder.WebHost.ConfigureKestrel(options =>
+//{
+//    // nas³uchuje na 127.0.0.1:5000
+//    options.Listen(IPAddress.Loopback, 5000);
+//});
 var app = builder.Build();
 
 app.UseCors("AllowAll");
@@ -102,13 +108,11 @@ app.MapControllers();
 
 
 
-
-
-using (var dbcreate = app.Services.CreateScope())
-{
-    var con = dbcreate.ServiceProvider.GetRequiredService<ContextFile>();
-    con.Database.Migrate();
-}
+//using (var dbcreate = app.Services.CreateScope())
+//{
+//    var con = dbcreate.ServiceProvider.GetRequiredService<ContextFile>();
+//    con.Database.Migrate();
+//}
 
 app.Run();
 

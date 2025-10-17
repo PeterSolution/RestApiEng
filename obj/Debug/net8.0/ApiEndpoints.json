@@ -213,6 +213,22 @@
   },
   {
     "ContainingType": "ServerApi.Controllers.DatasController",
+    "Method": "DeleteDataDbModel",
+    "RelativePath": "api/datas/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServerApi.Controllers.DatasController",
     "Method": "GetDataDbModel",
     "RelativePath": "api/datas/id",
     "HttpMethod": "GET",
@@ -384,6 +400,48 @@
   },
   {
     "ContainingType": "ServerApi.Controllers.NotificationsController",
+    "Method": "PostNotificationDbModel",
+    "RelativePath": "api/notifications",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "notificationForUserDbModel",
+        "Type": "ServerApi.Models.NotificationForUserDbModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ServerApi.Models.NotificationForUserDbModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ServerApi.Controllers.NotificationsController",
+    "Method": "DeleteNotificationDbModel",
+    "RelativePath": "api/notifications",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServerApi.Controllers.NotificationsController",
     "Method": "GetNotificationDbModel",
     "RelativePath": "api/notifications/id",
     "HttpMethod": "GET",
@@ -392,6 +450,63 @@
     "Parameters": [
       {
         "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ServerApi.Models.NotificationDbModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ServerApi.Controllers.NotificationsController",
+    "Method": "GetNotificationUC",
+    "RelativePath": "api/notifications/id2",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idchat",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "iduser",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ServerApi.Models.NotificationDbModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ServerApi.Controllers.NotificationsController",
+    "Method": "GetNotificationCHatsForuser",
+    "RelativePath": "api/notifications/id3",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "iduser",
         "Type": "System.Int32",
         "IsRequired": false
       }
@@ -438,7 +553,7 @@
     "Parameters": [
       {
         "Name": "userDbModel",
-        "Type": "ServerApi.Models.UserDbModel",
+        "Type": "ServerApi.DTO.UserForUserDTO",
         "IsRequired": true
       }
     ],

@@ -11,8 +11,8 @@ using ServerApi.Context;
 namespace ServerApi.Migrations
 {
     [DbContext(typeof(ContextFile))]
-    [Migration("20241019144915_aaa")]
-    partial class aaa
+    [Migration("20250828075656_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -83,9 +83,6 @@ namespace ServerApi.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("idofchat")
-                        .HasColumnType("int");
-
                     b.Property<string>("title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -125,9 +122,8 @@ namespace ServerApi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
 
-                    b.Property<string>("date")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("idchat")
+                        .HasColumnType("int");
 
                     b.Property<int>("iddata")
                         .HasColumnType("int");

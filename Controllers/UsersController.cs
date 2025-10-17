@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ServerApi.Context;
+using ServerApi.DTO;
 using ServerApi.Functions;
 using ServerApi.Models;
 
@@ -122,14 +123,21 @@ namespace ServerApi.Controllers
         // POST: api/Users
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<UserDbModel>> PostUserDbModel(UserDbModel userDbModel)
+        public async Task<ActionResult<UserDbModel>> PostUserDbModel(UserForUserDTO userDbModel)
         {
             using (var transaction = await controllFunctions.StartTransaction())
             {
-                _context.User.Add(userDbModel);
+                /*var user = new UserDbModel
+                {
+                    name = userDbModel.name,
+                    password = userDbModel.password,
+                    place = userDbModel.place
+                };*/
+                var user = Mapper.Map<UserDbModel>(userDbModel);
+                _context.User.Add(user);
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
-                return CreatedAtAction("GetUserDbModel", new { id = userDbModel.idduser }, userDbModel);
+                return CreatedAtAction("GetUserDbModel", new { id = user.idduser }, user);
             }
         }
 

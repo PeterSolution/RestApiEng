@@ -100,6 +100,22 @@ namespace ServerApi.Controllers
                 return CreatedAtAction("GetDataDbModel", dataDbModel);
             }
         }
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteDataDbModel(int id)
+        {
+            using (var transaction = await controllFunctions.StartTransaction())
+            {
+                var dataDbModel = await _context.Data.FindAsync(id);
+                if (dataDbModel == null)
+                {
+                    return NotFound();
+                }
+                _context.Data.Remove(dataDbModel);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return NoContent();
+            }
+        }
 
 
         private bool DataDbModelExists(int id)

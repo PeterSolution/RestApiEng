@@ -119,9 +119,8 @@ namespace ServerApi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
 
-                    b.Property<string>("date")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("idchat")
+                        .HasColumnType("int");
 
                     b.Property<int>("iddata")
                         .HasColumnType("int");

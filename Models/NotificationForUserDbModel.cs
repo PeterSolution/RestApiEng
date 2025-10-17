@@ -5,13 +5,9 @@ namespace ServerApi.Models
 {
     public class NotificationForUserDbModel
     {
-        [Key]
-        public int id { get; set; }
-        [ForeignKey("iddata")]
         public int iddata { get; set; }
-        [ForeignKey("idduser")]
+        public int idchat { get; set; }
         public int idduser { get; set; }
-        public string date { get; set; }
         public bool isseen { get; set; }
     }
 }

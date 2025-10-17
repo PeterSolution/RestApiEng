@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using ServerApi.DTO;
 using ServerApi.Models;
 namespace ServerApi.Mapper
 {
@@ -13,6 +14,8 @@ namespace ServerApi.Mapper
             CreateMap<ChatDbModel,ChatUserDbModel>().ReverseMap();
             CreateMap<ChatForWho,UserChatForWho>().ReverseMap();
             CreateMap<UserDbModel,UserForShowDbModel>().ReverseMap();
+            CreateMap<NotificationDbModel,NotificationForUserDbModel>().ReverseMap();
+            CreateMap<UserDbModel,UserForUserDTO>().ReverseMap();
         }
         
     }

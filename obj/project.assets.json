@@ -8170,11 +8170,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\pobrane\\kkk\\RA-main\\ServerApi.csproj",
+      "projectUniqueName": "H:\\AppsEng\\RA-main\\ServerApi.csproj",
       "projectName": "ServerApi",
-      "projectPath": "E:\\pobrane\\kkk\\RA-main\\ServerApi.csproj",
+      "projectPath": "H:\\AppsEng\\RA-main\\ServerApi.csproj",
       "packagesPath": "C:\\Users\\p\\.nuget\\packages\\",
-      "outputPath": "E:\\pobrane\\kkk\\RA-main\\obj\\",
+      "outputPath": "H:\\AppsEng\\RA-main\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "D:\\udostepnione skladniki, narzedzia i zestawy sdk\\NuGetPackages"
@@ -8207,7 +8207,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net8.0": {
@@ -8259,8 +8260,16 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Podczas pobierania danych o lukach w zabezpieczeniach pakietu wystąpił błąd: Nie można załadować indeksu usługi dla źródła https://api.nuget.org/v3/index.json."
+    }
+  ]
 }
